@@ -10,7 +10,7 @@ on:
       types: [opened, synchronize]
 jobs:
   scan:
-    runs-on: [self-hosted, linux]
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
