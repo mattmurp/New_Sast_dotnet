@@ -6,20 +6,16 @@ permissions:
 
 on:
     pull_request:
-      branches: [main2]
+      branches: [main]
       types: [opened, synchronize]
 jobs:
   scan:
-    runs-on: [self-hosted, windows]
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          
-      - name: Get current date
-        id: date
-        run: echo "date=$(Get-Date -Format 'yyyy-MM-dd HH:mm')" >> $env:GITHUB_OUTPUT
         
       - name: Run AppScan SAST scan
         id: appscan
